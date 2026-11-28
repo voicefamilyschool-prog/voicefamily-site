@@ -1,0 +1,92 @@
+/* ------------------------------------------------------------------------- look.css
+   The whole look of this site: sixteen colours, two faces and four numbers. Nothing in
+   here touches a section, a word or a photograph, so a look can be swapped without
+   reading the markup.
+
+   How a look is tried: add ?look=b (or c, or d) to any address. The small script in the
+   head of each page reads it, writes data-look on <html>, and fetches that look's fonts
+   if they are not the ones the page already loads. Without the parameter nothing happens
+   and nothing extra is downloaded: look A is the school's own colours, and it is what
+   every visitor sees.
+
+   This file is linked after the kit's stylesheets on purpose. layout.css sets --ly-scale
+   itself, so a look that wants its own optical scale has to come later; every look below
+   therefore states --ly-scale, even when it is 1.
+
+   Where the looks come from: start.mjs, the kit's own dealer, which prints palettes and
+   type pairings made for the trade. They are not picked by eye. To add one, run
+     node <kit>/scripts/start.mjs deal --page service --trade studio
+     node <kit>/scripts/start.mjs css  --page service --palette <id> --type <id> --radius soft
+   and paste the :root block it prints as a new block here, under its own letter.
+   A look that wins still has to pass the gate: new colours can fail the contrast check.
+
+   One thing a look cannot reach: the field of threads. fibers.svg and fibers-narrow.svg
+   carry their five corals inside the file, so the field stays coral under every look and
+   reads washed on a light or a cool ground. That is a known limit of trying looks, not a
+   fault to fix now: whichever look wins, the field is generated again in its colours with
+   tools/fibers.mjs, which is one command.
+   --------------------------------------------------------------------------------- */
+
+/* ------------------------------------------------------------------ A — the school's
+   Warm near-black, coral. The school's own colours, taken from the app. The default. */
+:root,
+html[data-look="a"] {
+  --p-bg: #221714; --p-surface: #2e1f1a; --p-ink: #f7ede9; --p-muted: #c4afa8;
+  --p-accent: #e8573a; --p-accent-ink: #221714; --p-action: #e8573a; --p-action-ink: #221714;
+  --p-inv-bg: #f7ede9; --p-inv-surface: #e6dcd8; --p-inv-ink: #221714; --p-inv-muted: #655956;
+  --p-inv-accent: #e8573a; --p-inv-accent-ink: #221714; --p-inv-action: #e8573a; --p-inv-action-ink: #221714;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+
+/* ------------------------------------------------------------------ B — blush and aubergine
+   The same two faces on a warm putty ground, dark plum instead of coral. Light where A is
+   dark; it answers the one question A cannot: does this school read better in daylight. */
+html[data-look="b"] {
+  --p-bg: #edccbe; --p-surface: #e8c2b2; --p-ink: #351a2b; --p-muted: #6c4857;
+  --p-accent: #351a2b; --p-accent-ink: #edccbe; --p-action: #351a2b; --p-action-ink: #edccbe;
+  --p-inv-bg: #351a2b; --p-inv-surface: #402534; --p-inv-ink: #edccbe; --p-inv-muted: #b2938f;
+  --p-inv-accent: #edccbe; --p-inv-accent-ink: #351a2b; --p-inv-action: #edccbe; --p-inv-action-ink: #351a2b;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+
+/* ------------------------------------------------------------------ C — newsprint and brass
+   One face for everything, headline and text alike, on warm newsprint. No serif anywhere:
+   the plainest the site can be, and the furthest from A. Loads Work Sans. */
+html[data-look="c"] {
+  --p-bg: #e8e8e3; --p-surface: #dcdcd6; --p-ink: #181715; --p-muted: #5c5b56;
+  --p-accent: #bfb21a; --p-accent-ink: #181715; --p-action: #181715; --p-action-ink: #e8e8e3;
+  --p-inv-bg: #181715; --p-inv-surface: #242321; --p-inv-ink: #e8e8e3; --p-inv-muted: #91908d;
+  --p-inv-accent: #bfb21a; --p-inv-accent-ink: #181715; --p-inv-action: #bfb21a; --p-inv-action-ink: #181715;
+  --font-display: "Work Sans", system-ui, sans-serif;
+  --font-text: "Work Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 1;
+}
+
+/* ------------------------------------------------------------------ D — sky and sand
+   A cool stone ground and a magenta accent, with a slab headline. The loudest of the four
+   and the only one that is not warm. Loads Zilla Slab and Rethink Sans. */
+html[data-look="d"] {
+  --p-bg: #cbe4f2; --p-surface: #bcdcee; --p-ink: #0a0a0a; --p-muted: #44606e;
+  --p-accent: #b0298f; --p-accent-ink: #ffffff; --p-action: #b0298f; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151616; --p-inv-ink: #cbe4f2; --p-inv-muted: #79878f;
+  --p-inv-accent: #b0298f; --p-inv-accent-ink: #ffffff; --p-inv-action: #b0298f; --p-inv-action-ink: #ffffff;
+  --font-display: "Zilla Slab", Georgia, serif;
+  --font-text: "Rethink Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.024em;
+  --ly-scale: 1.02;
+}

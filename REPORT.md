@@ -206,6 +206,31 @@ room** (it would close the `#after` waiver and is the one picture a group page s
 and **a teacher and a student at work**. A photograph of the school's own door and desk would give
 the booking sections a picture and close three more waivers.
 
+## Trying another look
+
+The look used to be twenty lines copied into the head of all five pages. It is now `look.css`,
+one file, four named sets of the same twenty tokens. Add `?look=b` (or `c`, or `d`) to any
+address and the page draws itself in that set: same sections, same words, same photographs.
+Without the parameter nothing changes and no extra font is fetched, so an ordinary visitor sees
+look A and pays nothing for the other three.
+
+The three alternatives are not picked by eye. They come from `start.mjs deal`, the kit's own
+dealer, which prints palettes and type pairings made for the trade.
+
+| look | what it is | how it stands up |
+|---|---|---|
+| **A** | the school's own: warm near-black, coral, Newsreader | the default. GATE PASS on all five pages |
+| **B** | blush and aubergine, the same two faces, light where A is dark | clean: contrast passes at 1440 and 390, nothing else opens |
+| **C** | newsprint and brass, Work Sans for headline and text alike | contrast passes, but four sections overflow their screen on a phone: the face sets type taller and `--ly-scale` is 1 |
+| **D** | sky and sand, magenta, a Zilla Slab headline | contrast passes; two sections overflow on a phone |
+
+So B could be shipped as it stands; C and D would each need their screens re-fitted first. That is
+what trying looks is for — the checker says which ones are cheap before anyone argues about taste.
+
+One thing a look cannot reach: the field of threads. Its five corals live inside `fibers.svg`, so
+the field stays coral under every look and reads washed on C and D. Whichever look wins, the field
+is written again in its colours with `tools/fibers.mjs`.
+
 ## The files
 
 | file | what it is |
@@ -213,6 +238,7 @@ the booking sections a picture and close three more waivers.
 | `index.html` `song.html` `group.html` `schedule.html` | the four pages |
 | `credits.html` | the licence page the footer links to |
 | `instrument.css` | the measuring layer, the one stylesheet beside the kit |
+| `look.css` | the whole look: sixteen colours, two faces, four numbers, in four named sets. `?look=b` draws any page with another one |
 | `fibers.svg` `fibers-narrow.svg` | the field of threads, the app's own, wide and narrow |
 | `tools/fibers.mjs` | what writes those two files; the same `--seed` always writes the same field |
 | `BRIEF.md` | the brief the three new pages were built to, and the reading of the owner's references |
@@ -224,4 +250,4 @@ the booking sections a picture and close three more waivers.
 | `shots/` | the screenshots at 1440 and 390 for every page, and the landing page's per-section tiles |
 | `share.jpg` | the landing hero's tile, for `og:image` |
 | `assets/` | the kit. The whole kit was copied in; only `assets/img`, `assets/system.*`, `assets/motion`, `assets/layout`, `assets/ui`, `assets/icons` and the moments actually used are loaded, so the rest can go before it ships |
-| `.taste-skill/` | the checker's own working folder, git-ignored |
+| `.taste-skill/` | the checker's own working folder, git-ignored except `waivers.json` |
