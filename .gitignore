@@ -1,4 +1,7 @@
-# the checker's own working folder: headless Chrome profiles and crops (100 MB+)
-.taste-skill/
+# the checker's own working folder: headless Chrome profiles and crops (100 MB+).
+# waivers.json is the exception: it is a decision with reasons, not working state, and
+# when it is lost the gate turns red on five findings this build already judged.
+.taste-skill/*
+!.taste-skill/waivers.json
 # the layout checker's per-run screenshots; shots/1440.png, 1024, 390 and tiles/ are kept
 shots/layout/

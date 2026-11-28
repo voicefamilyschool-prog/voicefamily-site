@@ -1,0 +1,27 @@
+[
+  {
+    "check": "no-visual",
+    "target": "section#booking",
+    "reason": "The page's one picture-less section, which sections.md allows for a booking form. Both neighbours carry photographs, and the photograph list holds nothing that belongs behind a set of fields."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#start",
+    "reason": "The booking form on song.html. The three step photographs and the waveform stand directly above it, and a photograph behind the fields would fight them."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#book",
+    "reason": "The booking form on group.html, the same case as the other two forms."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#after",
+    "reason": "The one that is not a form. No licensed photograph of several adults singing in one room could be found (PHOTOS.md); this page already borrows four frames from the other two, and a fifth borrow would show the same piano twice and say nothing about the week after a group lesson."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#hold",
+    "reason": "The request form on schedule.html, with the three steps beside it."
+  }
+]

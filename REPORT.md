@@ -40,7 +40,9 @@ for phones), once for the whole site, with no script and nothing that moves.
 
 Every waiver is a `no-visual` on a section the photograph list cannot fill. `sections.md` allows a
 booking form as a picture-less section once a page; four of the five are exactly that. They are in
-`.taste-skill/waivers.json` with their reasons.
+`.taste-skill/waivers.json` with their reasons, and that one file is kept in git: the rest of
+`.taste-skill/` is the checker's working folder and is ignored. The file was lost once when the
+folder was wiped, and the gate went red on all five pages until it was written back.
 
 | where | why |
 |---|---|
@@ -182,6 +184,10 @@ Nothing else is invented: no price, no address, no hours, no phone, no review, n
 no student count. The school's name came from the brief, so no name was coined.
 
 ## Still to come from the owner
+
+Until the forms reach a real address, every page carries one line in the footer: **A preview of
+a site in progress.** It is there so that someone sent the link reads it before filling a form
+that goes nowhere. Delete the line in all five pages when the forms work.
 
 1. **A form address.** All four forms post to `mailto:hello@voicefamily.example`, a stand-in. Give
    them a form service and it goes in `data-endpoint`; only then does a sent confirmation appear.
