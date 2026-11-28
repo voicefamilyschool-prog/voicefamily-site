@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice Family: songwriting lessons for adults who sing</title>
+<meta name="description" content="You bring a phrase, a mood, or nothing at all. The session is recorded, checked against the audio word for word, and cut into fragments you write from.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voice Family: songwriting lessons for adults who sing">
+<meta property="og:description" content="You bring a phrase, a mood, or nothing at all. The session is recorded and comes back in fragments you write from.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#221714">
+<!-- <link rel="canonical" href="https://[the school's domain]/song"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="instrument.css">
+<style>
+:root {
+  --p-bg: #221714; --p-surface: #2e1f1a; --p-ink: #f7ede9; --p-muted: #c4afa8;
+  --p-accent: #e8573a; --p-accent-ink: #221714; --p-action: #e8573a; --p-action-ink: #221714;
+  --p-inv-bg: #f7ede9; --p-inv-surface: #e6dcd8; --p-inv-ink: #221714; --p-inv-muted: #655956;
+  --p-inv-accent: #e8573a; --p-inv-accent-ink: #221714; --p-inv-action: #e8573a; --p-inv-action-ink: #221714;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<!-- page CSS: the hero's fact row and two phone cuts index.html already makes. No frame on this
+     page sets its own --ratio: the moment owns its visuals and the wave sets its own height. -->
+<style>
+  /* The four-fact row is the owner's Questrade move and has to be at the photograph's foot. It is
+     docked there the way layout.css docks .hero__facts — out of the flow, so the words above it can
+     never be pushed past the fold — and it takes the page's own ground because the foot of this
+     photograph is lit piano keys (PHOTOS.md) and small type would not be readable on them.
+     It is shown only where it fits whole above the fold; under that the kit's own rule applies and
+     the hero is the photograph, the words and the two buttons. */
+  #hero > .wrap > .hero-text { justify-content: flex-start; }
+  /* No fact row in this hero. The row needs a ground to be read at all — the foot of this photograph
+     is lit piano keys, where the four facts came out at 1.1:1 — and a hero takes no box of its own
+     beside its .wrap (SR-6), while a wrap-wide ground is a band the section did not ask for (SR-4).
+     The kit's own photo hero says the same: with the words in a box it carries no facts
+     (layout.css). The hard fact the first screen needs is in the lead instead. index.html is the
+     page that keeps the four-fact row. */
+  /* The moment is static under 1024 (three steps as rows), and its own CSS then asks the section for
+     one screen while the three steps need more than one: 1.3 screens at 768, which puts every
+     section after it off the screen grid. Where one screen cannot hold them the section takes the
+     two its --h states; where it nearly can (a 1180px screen at 820) the kit's own growth stands. */
+  @media (max-width: 1023px) and (max-height: 1050px) {
+    main > #steps:not(.is-live) { min-height: calc(var(--h, 1) * 100svh); }
+  }
+  @media (max-width: 639px) {
+    main > #steps:not(.is-live) { min-height: calc(var(--h, 1) * 100lvh); }
+  }
+  /* The wave takes the screen the section leaves under its words (the kit's .fill), so this
+     one-screen section is not 40% full on a tall tablet; it stays under half a screen. */
+  #fragments .inst--wave { display: flex; }
+  #fragments .wave { flex: 1 1 auto; height: auto; min-height: 72px; max-height: 46svh; }
+  @media (max-width: 639px) {
+    #hero { --photo: 36svh; }        /* the h1 runs to three lines here: the words need the room */
+    /* the three static steps hold two screens here (the moment's own count): their pictures take the
+       room that would otherwise sit empty at the section's foot, in the moment's own 4:3 */
+    #steps:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: 34svh; }
+    #start .measure { display: none; }
+    #contact .footer__lede { display: none; }
+  }
+</style>
+</head>
+<body>
+<!-- type: service · page: write a song of your own
+     deal: hero photo (full bleed, the words in the page's own box on the calm side, the four facts
+     docked at the photograph's foot), nav nav-split, close close-type, footer footer-dark,
+     rhythm space, buttons solid, mark dots, grounds none (kind other)
+     palette and type: the brand block above, the same as index.html
+     moment: pinned-chapters on #steps, three steps (the only moment on the page)
+     instrument (DESIGN.md): this is the wave page — .inst--wave with the label Level in #fragments,
+     and the .facts row in the hero. No card row, no second tick rule.
+     Every photograph on this page is a licensed stand-in, listed in the build report. -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>Voice Family</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="index.html#lessons">Lessons</a></div>
+      <div class="nav__item"><a class="nav__link" href="song.html" aria-current="page">Songwriting</a></div>
+      <div class="nav__item"><a class="nav__link" href="group.html">Groups</a></div>
+      <div class="nav__item"><a class="nav__link" href="schedule.html">Schedule</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#start">Start your song<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero hero--photo" id="hero" data-enter data-calm="right" aria-labelledby="hero-h">
+    <img class="hero__bg" src="assets/img/photo-f105241506-1280.jpg" srcset="assets/img/photo-f105241506-500.jpg 500w, assets/img/photo-f105241506-960.jpg 960w, assets/img/photo-f105241506-1280.jpg 1280w, assets/img/photo-f105241506.jpg 1920w" sizes="(max-width: 639px) 194vw, 100vw" width="1920" height="1239" alt="A microphone and a keyboard in a warm, low-lit recording room" style="--ly-pos: 40% 50%; --ly-pos-phone: 34% 46%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="a microphone and a keyboard in a recording room">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Songwriting for adults who sing</h1>
+        <p class="hero__lead">You bring a phrase, a mood, or nothing at all. Your teacher records the session, and the practice after it is never more than 6 exercises a day.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#start">Start your song<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#steps">See the three steps</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="steps" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="steps-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="steps-h">The three steps of a songwriting lesson</h2>
+        <p class="t-lead">The work is the same work as a lesson, aimed at a song that is yours at the end of it.</p>
+        <p class="measure">You can come with four words and a tune you hum in the car, or with nothing, and find the first phrase in the room while your teacher listens.</p>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Bring what you have to the lesson</h3>
+            <p>A phrase, a melody on your phone, a mood, or nothing yet. Your teacher starts from whatever is there.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f63530819-960.jpg" srcset="assets/img/photo-f63530819-500.jpg 500w, assets/img/photo-f63530819-960.jpg 960w, assets/img/photo-f63530819.jpg 1280w" sizes="(max-width: 639px) 188vw, (max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="A hand writing a line of a song in a ruled notebook" loading="lazy" decoding="async" data-source="stand-in" data-subject="a hand writing in a notebook"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Sing it, and the lesson is recorded</h3>
+            <p>The same recording as any lesson. Your voice on the day, with the takes that went nowhere still in it.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f190057464-960.jpg" srcset="assets/img/photo-f190057464-500.jpg 500w, assets/img/photo-f190057464-960.jpg 960w, assets/img/photo-f190057464.jpg 1280w" sizes="(max-width: 639px) 188vw, (max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Hands holding a chord on the neck of an acoustic guitar" loading="lazy" decoding="async" data-source="stand-in" data-subject="hands on the neck of a guitar"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Get the lesson back in fragments</h3>
+            <p>Written out, checked against the audio word for word, and cut into fragments you can play back while you write.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f191180461-960.jpg" srcset="assets/img/photo-f191180461-500.jpg 500w, assets/img/photo-f191180461-960.jpg 960w, assets/img/photo-f191180461.jpg 1280w" sizes="(max-width: 639px) 188vw, (max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="A small condenser microphone on a boom arm in a low-lit room" loading="lazy" decoding="async" data-source="stand-in" data-subject="a microphone on a boom arm"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="fragments" style="--h: 1" aria-labelledby="fragments-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fragments-h">The fragments you write from</h2>
+        <p>Nothing reaches you until your teacher has read it through and published it. What arrives is your own voice, in pieces short enough to work with.</p>
+      </div>
+      <p class="measure">A fragment is a few seconds long: the phrase you found, the line you kept going back to, the place where the song turned. You play it back and write against it. The practice that follows is never more than 6 exercises a day, and every one of them answers something that happened in the room.</p>
+      <div class="inst__head">
+        <p class="inst__label">Level</p>
+        <span class="inst__rule" aria-hidden="true"></span>
+      </div>
+      <div class="inst inst--wave fill">
+        <svg class="wave" viewBox="0 0 1114 120" preserveAspectRatio="none" role="img" aria-label="The level of one spoken phrase: a loud start, a breath and a long tail.">
+          <g fill="currentColor">
+            <rect x="0" y="42.3" width="4" height="35.4"/><rect x="10" y="31.3" width="4" height="57.4"/>
+            <rect x="20" y="35.0" width="4" height="50.1"/><rect x="30" y="21.6" width="4" height="76.9"/>
+            <rect x="40" y="19.4" width="4" height="81.1"/><rect x="50" y="10.0" width="4" height="100.1"/>
+            <rect x="60" y="5.0" width="4" height="110.0"/><rect x="70" y="24.2" width="4" height="71.7"/>
+            <rect x="80" y="11.2" width="4" height="97.6"/><rect x="90" y="9.0" width="4" height="102.1"/>
+            <rect x="100" y="23.1" width="4" height="73.7"/><rect x="110" y="5.0" width="4" height="110.0"/>
+            <rect x="120" y="6.4" width="4" height="107.2"/><rect x="130" y="13.8" width="4" height="92.5"/>
+            <rect x="140" y="17.7" width="4" height="84.6"/><rect x="150" y="20.6" width="4" height="78.8"/>
+            <rect x="160" y="5.0" width="4" height="110.0"/><rect x="170" y="10.5" width="4" height="99.1"/>
+            <rect x="180" y="19.7" width="4" height="80.6"/><rect x="190" y="5.0" width="4" height="110.0"/>
+            <rect x="200" y="18.2" width="4" height="83.6"/><rect x="210" y="20.3" width="4" height="79.4"/>
+            <rect x="220" y="5.0" width="4" height="110.0"/><rect x="230" y="15.3" width="4" height="89.4"/>
+            <rect x="240" y="11.4" width="4" height="97.3"/><rect x="250" y="16.2" width="4" height="87.6"/>
+            <rect x="260" y="12.5" width="4" height="95.1"/><rect x="270" y="5.0" width="4" height="110.0"/>
+            <rect x="280" y="24.8" width="4" height="70.3"/><rect x="290" y="44.1" width="4" height="31.7"/>
+            <rect x="300" y="44.3" width="4" height="31.3"/><rect x="310" y="48.2" width="4" height="23.6"/>
+            <rect x="320" y="44.5" width="4" height="31.1"/><rect x="330" y="48.5" width="4" height="23.0"/>
+            <rect x="340" y="50.4" width="4" height="19.2"/><rect x="350" y="49.3" width="4" height="21.5"/>
+            <rect x="360" y="52.6" width="4" height="14.9"/><rect x="370" y="51.0" width="4" height="18.1"/>
+            <rect x="380" y="52.4" width="4" height="15.2"/><rect x="390" y="36.1" width="4" height="47.8"/>
+            <rect x="400" y="19.1" width="4" height="81.8"/><rect x="410" y="24.7" width="4" height="70.6"/>
+            <rect x="420" y="22.2" width="4" height="75.6"/><rect x="430" y="24.4" width="4" height="71.2"/>
+            <rect x="440" y="27.5" width="4" height="65.0"/><rect x="450" y="17.9" width="4" height="84.2"/>
+            <rect x="460" y="27.2" width="4" height="65.7"/><rect x="470" y="34.7" width="4" height="50.6"/>
+            <rect x="480" y="11.2" width="4" height="97.6"/><rect x="490" y="20.2" width="4" height="79.5"/>
+            <rect x="500" y="24.1" width="4" height="71.9"/><rect x="510" y="32.8" width="4" height="54.3"/>
+            <rect x="520" y="31.2" width="4" height="57.6"/><rect x="530" y="9.4" width="4" height="101.2"/>
+            <rect x="540" y="19.5" width="4" height="81.1"/><rect x="550" y="33.5" width="4" height="53.0"/>
+            <rect x="560" y="20.6" width="4" height="78.8"/><rect x="570" y="30.2" width="4" height="59.5"/>
+            <rect x="580" y="20.2" width="4" height="79.6"/><rect x="590" y="27.2" width="4" height="65.6"/>
+            <rect x="600" y="24.6" width="4" height="70.8"/><rect x="610" y="13.5" width="4" height="92.9"/>
+            <rect x="620" y="30.7" width="4" height="58.6"/><rect x="630" y="47.7" width="4" height="24.5"/>
+            <rect x="640" y="44.2" width="4" height="31.6"/><rect x="650" y="48.2" width="4" height="23.6"/>
+            <rect x="660" y="46.8" width="4" height="26.4"/><rect x="670" y="50.0" width="4" height="20.0"/>
+            <rect x="680" y="52.3" width="4" height="15.4"/><rect x="690" y="49.1" width="4" height="21.8"/>
+            <rect x="700" y="51.6" width="4" height="16.8"/><rect x="710" y="31.1" width="4" height="57.7"/>
+            <rect x="720" y="33.1" width="4" height="53.8"/><rect x="730" y="42.9" width="4" height="34.2"/>
+            <rect x="740" y="36.3" width="4" height="47.5"/><rect x="750" y="39.1" width="4" height="41.7"/>
+            <rect x="760" y="41.0" width="4" height="38.0"/><rect x="770" y="38.7" width="4" height="42.5"/>
+            <rect x="780" y="46.6" width="4" height="26.7"/><rect x="790" y="44.3" width="4" height="31.5"/>
+            <rect x="800" y="43.9" width="4" height="32.1"/><rect x="810" y="47.5" width="4" height="25.0"/>
+            <rect x="820" y="44.5" width="4" height="30.9"/><rect x="830" y="49.1" width="4" height="21.9"/>
+            <rect x="840" y="49.6" width="4" height="20.8"/><rect x="850" y="47.6" width="4" height="24.7"/>
+            <rect x="860" y="51.2" width="4" height="17.6"/><rect x="870" y="49.5" width="4" height="21.0"/>
+            <rect x="880" y="51.2" width="4" height="17.7"/><rect x="890" y="53.1" width="4" height="13.8"/>
+            <rect x="900" y="50.8" width="4" height="18.4"/><rect x="910" y="53.2" width="4" height="13.7"/>
+            <rect x="920" y="53.1" width="4" height="13.9"/><rect x="930" y="53.1" width="4" height="13.8"/>
+            <rect x="940" y="55.3" width="4" height="9.3"/><rect x="950" y="53.6" width="4" height="12.8"/>
+            <rect x="960" y="54.5" width="4" height="11.1"/><rect x="970" y="55.3" width="4" height="9.4"/>
+            <rect x="980" y="54.7" width="4" height="10.5"/><rect x="990" y="56.6" width="4" height="6.7"/>
+            <rect x="1000" y="55.9" width="4" height="8.2"/><rect x="1010" y="55.6" width="4" height="8.8"/>
+            <rect x="1020" y="56.7" width="4" height="6.7"/><rect x="1030" y="56.1" width="4" height="7.8"/>
+            <rect x="1040" y="57.4" width="4" height="5.3"/><rect x="1050" y="57.5" width="4" height="5.0"/>
+            <rect x="1060" y="56.6" width="4" height="6.9"/><rect x="1070" y="57.2" width="4" height="5.6"/>
+            <rect x="1080" y="56.6" width="4" height="6.7"/><rect x="1090" y="57.2" width="4" height="5.7"/>
+            <rect x="1100" y="57.9" width="4" height="4.2"/><rect x="1110" y="56.7" width="4" height="6.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start" style="--h: 1" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="start-h">Your first songwriting lesson</h2>
+          <p class="t-lead">Tell us what you have and when you are free. We answer with a time, and whether it is the studio or video.</p>
+          <p class="measure">You do not need a finished idea to book one. The first minutes find out what your voice does easily, and the song starts from there.</p>
+        </div>
+        <div class="span-6 start-7">
+          <form class="form" action="mailto:hello@voicefamily.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div class="field field--full"><label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write the name the lesson is under.</p></div>
+            <div class="field field--full"><label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+            <div class="field field--full"><label for="f-write">What you want to write</label>
+              <input id="f-write" name="write" type="text" autocomplete="off" required aria-describedby="f-write-err">
+              <p class="field__error" id="f-write-err" hidden>Write what you have, even if it is four words.</p></div>
+            <div class="field field--full"><label for="f-where">Studio or video</label>
+              <select id="f-where" name="where" required aria-describedby="f-where-err">
+                <option value="studio">In the studio</option>
+                <option value="video">Over video</option>
+                <option value="either">Either suits me</option>
+              </select>
+              <p class="field__error" id="f-where-err" hidden>Choose the studio, video, or either.</p></div>
+            <div class="field field--full"><label for="f-free">When you are free</label>
+              <input id="f-free" name="free" type="text" autocomplete="off" required aria-describedby="f-free-err">
+              <p class="field__error" id="f-free-err" hidden>Write the days and hours that suit you.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Send the request</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--dark ground-surface" id="contact" aria-labelledby="close-h">
+  <picture class="fibers fibers--faint" aria-hidden="true"><source media="(max-width: 639px)" srcset="fibers-narrow.svg"><img src="fibers.svg" alt="" width="1440" height="3116" decoding="async" loading="lazy"></picture>
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">One phrase is enough to start</h2>
+        <p>For adults carrying a song around.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#start">Start your song<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>Voice Family</a>
+          <p class="footer__lede">A vocal school for adults.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Lessons</h3><ul><li><a href="index.html#lessons">Inside a lesson</a></li><li><a href="index.html#week">The week after</a></li><li><a href="index.html#lesson-back">What comes back</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Songwriting</h3><ul><li><a href="song.html#steps">From a phrase to a recording</a></li><li><a href="song.html#fragments">The fragments you write from</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Groups</h3><ul><li><a href="group.html#room">Singing next to other people</a></li><li><a href="group.html#after">Your recording after a group</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Schedule</h3><ul><li><a href="schedule.html#week">The week you choose from</a></li><li><a href="schedule.html#hold">The place you hold</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Voice Family</span>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#start">Start your song</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

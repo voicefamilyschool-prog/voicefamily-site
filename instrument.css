@@ -1,0 +1,187 @@
+/*
+  instrument.css — the measuring layer for Voice Family.
+
+  The three references the owner sent all do one thing: they lay a quiet, exact instrument over
+  something organic. This file is that instrument and nothing else. It adds no colour: every value
+  resolves to a token already on :root in index.html (--bg --surface --accent --ink --muted --line
+  --line-strong, the 4/8 spacing scale, the type scale, --font-mono from the kit's own :root).
+  Because it reads those tokens at use time it inverts by itself inside .ground-inverse.
+
+  Link it in every page's <head> after assets/icons/icon.css and before the page's own <style>:
+      <link rel="stylesheet" href="instrument.css">
+
+  Nine class families: .inst (+ .inst--bare, .inst--wave)  .inst__head  .inst__label  .inst__rule
+  .facts (+ .facts__fact, .facts__note)  .cardrow (+ .cardrow__title)  .wave
+  .fibers (+ .fibers--faint), the app's own field of threads, printed by tools/fibers.mjs
+  Nothing here is fixed, nothing animates, nothing starts on scroll, nothing hovers.
+  Set a card row's column count with style="--inst-cols: 3" on the .cardrow. See DESIGN.md.
+*/
+
+/* ------------------------------------------------------------------ the layer's own measurements */
+:root {
+  --inst-crop: 14px;          /* the arm of a corner mark */
+  --inst-tick: 8px;           /* the pitch of the tick rule */
+  --inst-pad: var(--s-3);     /* the gap the frame keeps off what it frames */
+  --inst-mark: color-mix(in oklab, var(--accent) 60%, transparent);   /* the coral measure mark */
+}
+@media (min-width: 1024px) {
+  :root { --inst-crop: 18px; --inst-tick: 10px; --inst-pad: var(--s-4); }
+}
+
+/* ------------------------------------------------------------------ .inst
+   A hairline box with a short L cropped into each of the four corners. It wraps a .frame, a panel,
+   a .facts row, a .cardrow or the .wave — one thing, never a whole section. The padding keeps the
+   hairline off the picture, so a frame's own --r-lg radius still reads inside a square instrument. */
+.inst { position: relative; padding: var(--inst-pad); border: 1px solid var(--line); }
+.inst > :first-child { margin-top: 0; }
+.inst > :last-child { margin-bottom: 0; }
+.inst::after {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  --l: linear-gradient(var(--inst-mark) 0 0);
+  background:
+    var(--l) left top / var(--inst-crop) 1px no-repeat,     var(--l) left top / 1px var(--inst-crop) no-repeat,
+    var(--l) right top / var(--inst-crop) 1px no-repeat,    var(--l) right top / 1px var(--inst-crop) no-repeat,
+    var(--l) left bottom / var(--inst-crop) 1px no-repeat,  var(--l) left bottom / 1px var(--inst-crop) no-repeat,
+    var(--l) right bottom / var(--inst-crop) 1px no-repeat, var(--l) right bottom / 1px var(--inst-crop) no-repeat;
+}
+/* the corner marks alone, hugging the content: for a full-bleed photograph, where a box would
+   fight the picture's own edge */
+.inst--bare { padding: 0; border-color: transparent; }
+
+/* ------------------------------------------------------------------ .inst__head
+   A label on the left and the tick rule running out to the right edge: the line that names what you
+   are looking at. The label never sits on the ticks — text over a pattern cannot be read for
+   contrast, and the checker reads it from the pixels. On a narrow column the rule drops to its own
+   line instead of pushing the label out of the wrap. */
+.inst__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-4); }
+.inst__head > .inst__rule { flex: 1 1 120px; min-width: 0; }
+/* A head that follows words of its own section needs the air a .section-head would have left under
+   them. The kit gives p, h2 and ul no margin at all (system.css 177) and spaces them with
+   .section-head or a .stack-*; a head dropped straight after a paragraph therefore lands on it.
+   Only where the section lays its children out itself: inside .g2 and .g2m the wrap is a grid and
+   the row gap has already done this. */
+main > section:not(.g2, .g2m) > :is(.wrap, .container) > * + .inst__head { margin-top: var(--s-6); }
+main > section:not(.g2, .g2m) > :is(.wrap, .container) > * + .group { margin-top: var(--s-7); }
+
+/* ------------------------------------------------------------------ .inst__label
+   The one tracked label on the site. 13px is the kit's floor and it is kept (system.md: nothing
+   under 13px); the capitals and the tracking are the reference's, the mono is the kit's own stack,
+   so no third webfont loads. Muted on the brand ground reads 8.4:1. */
+.inst__label { flex: none; margin: 0; color: var(--muted); text-transform: uppercase;
+  font: 500 var(--t-label)/1.2 var(--font-mono); letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------------ .inst__rule
+   A hairline with a tick every --inst-tick and a longer coral tick each fifth. Three gradients, no
+   DOM, no element per tick. It is drawing, not data: it never carries a number it has not measured. */
+.inst__rule { height: 11px; flex: none;
+  background:
+    linear-gradient(var(--line-strong) 0 0) 0 0 / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px var(--inst-tick)) 0 1px / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, var(--inst-mark) 0 1px, transparent 1px calc(var(--inst-tick) * 5)) 0 1px / 100% 10px no-repeat;
+}
+
+/* ------------------------------------------------------------------ .facts
+   The fact row at the foot of a hero. Four short facts, each a strong first line and a muted note
+   under it, each opening with its own hairline and a coral tick dropped from it. The hairlines are
+   per fact rather than one rule across the container: that way the row works at every width with no
+   line left dangling over a second row, and the gutters read as the measure.
+   Four up at 1024, two at 560, one under that. */
+.facts { display: grid; gap: var(--s-6) var(--gutter); margin: 0; padding: 0; list-style: none; }
+.facts > li { position: relative; display: grid; gap: var(--s-2); align-content: start; min-width: 0;
+  border-top: 1px solid var(--line-strong); padding-top: var(--s-5); }
+.facts > li::before { content: ""; position: absolute; top: 0; left: 0; width: 1px;
+  height: var(--s-3); background: var(--inst-mark); }
+.facts__fact { margin: 0; color: var(--ink); font: 500 var(--t-lead)/1.35 var(--font-text); }
+.facts__note { margin: 0; color: var(--muted); font: 400 var(--t-small)/1.5 var(--font-text); }
+@media (min-width: 560px)  { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ------------------------------------------------------------------ .cardrow
+   Three or four flat cards divided by hairlines: a bold micro-title and two lines under it. No box,
+   no fill, no shadow, no radius — the divisions are the only drawing, which is why these are not
+   kit .card elements and must never contain one. At 1024 the divider is a 1px line sitting in the
+   middle of the gutter, so the words still start exactly on their grid column. Below that the row
+   stacks and each item opens with a hairline of its own instead. */
+/* No rule of its own across the top: a hairline the width of the container, standing between a
+   section's own content, is how a section is told apart from the next one, not how a row is told
+   apart from the words above it (SR-3). The .inst__head above the row already draws the measured
+   line, and the dividers below are the row's drawing. */
+.cardrow { display: grid; gap: var(--s-6) var(--gutter); margin: 0; padding: 0;
+  list-style: none; }
+.cardrow > li { position: relative; display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+.cardrow__title { margin: 0; color: var(--ink); font: 600 var(--t-body)/1.3 var(--font-text); }
+.cardrow > li > p { margin: 0; color: var(--muted); font: 400 var(--t-body)/1.6 var(--font-text); }
+@media (min-width: 560px)  { .cardrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .cardrow { grid-template-columns: repeat(var(--inst-cols, 4), minmax(0, 1fr)); }
+  .cardrow > li + li::before { content: ""; position: absolute; top: 0; bottom: 0;
+    left: calc(-1 * var(--gutter) / 2); width: 1px; background: var(--line); }
+}
+@media (max-width: 1023px) {
+  .cardrow > li { border-top: 1px solid var(--line); padding-top: var(--s-5); }
+}
+
+/* ------------------------------------------------------------------ .wave
+   The one generative figure on the site: the level of a spoken phrase, 112 coral bars on the dark
+   ground, drawn loud at the start, a breath in the middle, a long tail. It is the organic thing the
+   instrument is laid over — the brand's own, because this school records every lesson. It stretches
+   to its box on purpose (preserveAspectRatio="none"): the whole phrase stays visible at 320 and at
+   1440 alike. Markup in DESIGN.md. One per page at most. */
+.inst--wave { background: var(--surface); }
+.wave { display: block; width: 100%; height: clamp(72px, 9vw, 132px); color: var(--accent); }
+
+/* ------------------------------------------------------------------ .fibers
+   The voice, drawn the way the school's own app draws it: a field of fine threads that lean out,
+   cross each other and thin away. The app calls them волокна and gives them one rule — they move
+   only while someone sings. A web page has no sound, so here they stand still; everything else is
+   the app's. tools/fibers.mjs writes the two files, and the file itself carries the whole drawing:
+   the brand's coral ramp, the fade at the foot of the band and the dimming on the side the words
+   sit on, the last two as masks rather than a wash of the page colour, so one file serves the dark
+   ground and the surface band alike.
+
+   It is a background layer, so it is a <picture>, the way the kit requires one (SR-6), covering
+   its section edge to edge. Two files, not one: the drawing stretches to the box, and at a phone's
+   width the wide field would close into a wash, so a <source> hands the narrow one over under 640.
+
+   One field a page, in the hero, and a faint one in the closing slab. Never over a photograph —
+   the picture is the real room, and two images of the same thing fight — which is why song.html,
+   whose hero is a photograph, carries the field only at its close. */
+:is(main > section, footer.closing):has(> .fibers) { position: relative; isolation: isolate; }
+:is(main > section, footer.closing):has(> .fibers) > :is(.wrap, .container) { position: relative; z-index: 1; }
+.fibers { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+/* object-fit: fill, with the file's own preserveAspectRatio="none": the field stretches to the
+   section the way the app's stretches to the screen, and non-scaling-stroke inside the file keeps
+   a thread one pixel wide however far it is pulled */
+.fibers > img { display: block; width: 100%; height: 100%; object-fit: fill; }
+/* In the hero the field takes the hero's content box, not the section: the bar at the top of the
+   page is fixed and nothing may stand under it for good (collide), and a ground that ends on the
+   section's own bottom edge rather than on the line its words end on leaves the checker a gap to
+   the next section half the size of every other gap on the page (section-gaps). */
+.hero > .fibers { top: calc(var(--nav) + var(--hgap)); bottom: calc(var(--hpadb) + var(--bar)); }
+.fibers--faint { opacity: .62; }
+/* the same field read the other way round, so no two of them on a page lean the same way */
+.fibers--flip { transform: scaleX(-1); }
+
+/* ------------------------------------------------------------------ the footer on a phone
+   The closing footer is one screen like every other section, and on a phone the action bar adds its
+   own 64px to the foot padding (system.css --bar). Four columns of in-page anchors, every link 44px
+   tall for the thumb, carry it over that screen. Under 640 each column keeps the first link of the
+   page it names — the page itself is one tap away in the nav either way — and the footer lands
+   inside its screen with the legal line still on it. */
+@media (max-width: 639px) {
+  .footer__col ul > li + li { display: none; }
+  /* the same line the pages cut one by one: the school says what it is in the nav and in every
+     hero, and on a phone the footer needs the line's height more than the line */
+  .footer .footer__lede { display: none; }
+}
+
+/* A head as wide as the container leaves its tick rule about 60% of that container, starting part
+   way across it; a rule that wide has to start and end on the container's own lines (SR-6). It takes
+   a line of its own under the label instead, where it does. That is every head under 1024, where a
+   split stacks, and at any width a head that is the section's own child rather than a column's. */
+@media (max-width: 1023px) {
+  .inst__head > .inst__rule { flex-basis: 100%; }
+}
+main > section > :is(.wrap, .container) > .inst__head > .inst__rule,
+main > section > :is(.wrap, .container) > :is(.group, .section-head) > .inst__head > .inst__rule { flex-basis: 100%; }

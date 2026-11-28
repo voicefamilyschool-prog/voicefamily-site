@@ -1,0 +1,4 @@
+# the checker's own working folder: headless Chrome profiles and crops (100 MB+)
+.taste-skill/
+# the layout checker's per-run screenshots; shots/1440.png, 1024, 390 and tiles/ are kept
+shots/layout/
