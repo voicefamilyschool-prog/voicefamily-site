@@ -185,12 +185,20 @@ no student count. The school's name came from the brief, so no name was coined.
 
 ## Still to come from the owner
 
-Until the forms reach a real address, every page carries one line in the footer: **A preview of
-a site in progress.** It is there so that someone sent the link reads it before filling a form
-that goes nowhere. Delete the line in all five pages when the forms work.
+~~Until the forms reach a real address, every page carries one line in the footer: **A preview of
+a site in progress.**~~ Closed 2026-11-30: the line is gone from all five pages, because the forms
+now reach a real address.
 
-1. **A form address.** All four forms post to `mailto:hello@voicefamily.example`, a stand-in. Give
-   them a form service and it goes in `data-endpoint`; only then does a sent confirmation appear.
+1. ~~**A form address.**~~ Closed 2026-11-30. All four forms post to the school's own n8n webhook
+   (`POST /webhook/site-booking`), both in `action` and in `data-endpoint`, and each carries a
+   hidden `form` field naming the page it came from. The request arrives as a Telegram message to
+   the owner, the channel he already watches. The stand-in they posted to before,
+   `mailto:hello@voicefamily.example`, is a reserved example domain that cannot receive mail at
+   all: every request made on the live site was lost, and the visitor saw no error.
+
+   **Order matters when releasing:** the n8n workflow must be active before this site goes out.
+   While it is not, the webhook answers 404 and the page tells the visitor the request was not
+   sent — honest, but it is still a lost lesson.
 2. **The canonical domain.** `<link rel="canonical">` is still a comment in every head, and
    `og:image` points at `share.jpg`, the landing hero's own tile.
 3. **The real week.** The schedule page is built around a list the school keeps; until it is the

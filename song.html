@@ -242,7 +242,8 @@ l.href='https://fonts.googleapis.com/css2?family='+f[k]+'&display=swap';document
           <p class="measure">You do not need a finished idea to book one. The first minutes find out what your voice does easily, and the song starts from there.</p>
         </div>
         <div class="span-6 start-7">
-          <form class="form" action="mailto:hello@voicefamily.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+          <form class="form" action="https://primary-production-bb94.up.railway.app/webhook/site-booking" method="post" data-endpoint="https://primary-production-bb94.up.railway.app/webhook/site-booking" novalidate>
+            <input type="hidden" name="form" value="разбор песни">
             <div class="field field--full"><label for="f-name">Name</label>
               <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
               <p class="field__error" id="f-name-err" hidden>Write the name the lesson is under.</p></div>
@@ -294,7 +295,6 @@ l.href='https://fonts.googleapis.com/css2?family='+f[k]+'&display=swap';document
         <div class="span-2 footer__col"><h3>Schedule</h3><ul><li><a href="schedule.html#week">The week you choose from</a></li><li><a href="schedule.html#hold">The place you hold</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>A preview of a site in progress</span>
         <span>&copy; 2026 Voice Family</span>
         <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
       </div>
